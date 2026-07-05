@@ -1,0 +1,590 @@
+<!-- FactGuard AI - Enhanced Dashboard -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FactGuard AI | Mission-Critical Fact Verification</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#d5c4ac",
+                        "primary-fixed-dim": "#c7c5d5",
+                        "on-background": "#e5e1e2",
+                        "background": "#0f0f1a",
+                        "inverse-on-surface": "#313031",
+                        "on-surface-variant": "#c8c5cc",
+                        "tertiary-fixed": "#f2e0c7",
+                        "surface-container-lowest": "#0e0e0f",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#1b1a26",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "on-secondary": "#2f2e43",
+                        "on-secondary-container": "#b8b6d0",
+                        "tertiary-container": "#170f03",
+                        "surface-container": "#201f20",
+                        "surface-tint": "#c7c5d5",
+                        "surface-dim": "#141314",
+                        "primary-fixed": "#e3e0f1",
+                        "primary-container": "#1a1a2e",
+                        "outline": "#929096",
+                        "surface-container-low": "#1c1b1c",
+                        "surface-variant": "#353435",
+                        "primary": "#c7c5d5",
+                        "outline-variant": "#47464c",
+                        "on-primary": "#302f3b",
+                        "surface-container-highest": "#353435",
+                        "secondary-container": "#47475d",
+                        "surface": "#141314",
+                        "on-surface": "#e5e1e2",
+                        "inverse-surface": "#e5e1e2",
+                        "inverse-primary": "#5e5d6b",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#231a0b",
+                        "on-primary-container": "#7c7b89",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "surface-container-high": "#2a2a2b",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "on-tertiary-fixed-variant": "#514533",
+                        "secondary": "#c6c4df",
+                        "tertiary-fixed-dim": "#d5c4ac",
+                        "on-tertiary-container": "#897a65",
+                        "secondary-fixed": "#e2e0fc",
+                        "surface-bright": "#3a393a",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#464552",
+                        "on-tertiary": "#392f1e",
+                        "success": "#22c55e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "2px",
+                        "lg": "4px",
+                        "xl": "8px",
+                        "full": "12px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Geist"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "data-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "data-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #0f0f1a;
+            color: #e5e1e2;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Shield Watermark */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c7c5d5' fill-opacity='0.03'%3E%3Cpath d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 12c-2.7 0-5.8-1.28-6-2.01V15c0-.55.45-1 1-1h10c.55 0 1 .45 1 1v1.99c-.2 1.27-3.3 2.01-6 2.01z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #252545;
+        }
+
+        /* Glows */
+        .glow-input:focus {
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
+            border-color: rgba(255, 77, 77, 0.6) !important;
+        }
+
+        .gradient-button {
+            background: linear-gradient(90deg, #ff4d4d, #f9d423, #ff4d4d);
+            background-size: 200% 100%;
+            animation: gradient-flow 3s linear infinite;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        @keyframes gradient-flow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        .gradient-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+        }
+
+        .pulse-scanner {
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(400%);
+                opacity: 0;
+            }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        /* Sequenced Loading */
+        .loading-text-sequence span {
+            display: none;
+        }
+
+        .loading-text-sequence span.active {
+            display: inline-block;
+            animation: fade-in-out 2s infinite;
+        }
+
+        @keyframes fade-in-out {
+
+            0%,
+            100% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header class="w-full top-0 sticky z-50 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant">
+        <div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div class="flex items-center gap-4">
+                <img alt="FactGuard AI Logo" class="w-10 h-10 object-contain"
+                    src="https://lh3.googleusercontent.com/aida/AP1WRLvcpFIG3dV3cqDjVeS2KFoV7DJmiU3Y4pVouYv-NVrVsq2uGnhJIXUFMTrSl82_CRozo7arOoV1qp9Mx0JkzNIG1LvnKpurOiHVD2nGyxl1vkV19b1scks1bff05SGzL2C9DKwaHnBdjD-x_zMGg6YjEIYWgSJ937nPsjX8dOxlvXbH6KIOtebl9kIC0-ToSnJ_WV5RrH8TyHHM0iFJktYBjfzEdUS0cvQojoICK9D6Dhb8O1Gw9h887w" />
+                <div class="flex flex-col">
+                    <span class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">FactGuard
+                        AI</span>
+                    <span
+                        class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-widest -mt-1">Secure
+                        Intel Network</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex gap-8 items-center">
+                <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary py-1"
+                    href="#">Dashboard</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#results-area">Analysis</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#results-area">Verified Sources</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#how-it-works">How it works</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#about">About</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <div
+                    class="hidden lg:flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 gap-2">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+                    <input
+                        class="bg-transparent border-none focus:ring-0 text-body-sm text-on-surface w-48 font-body-sm"
+                        placeholder="Global search..." type="text" />
+                </div>
+                <div class="flex items-center gap-3">
+                    <span
+                        class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+                    <div class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvG9MuJOA89E8NN9f6egX25E5MPDBesgw5oKDOs9IUSueyUr1eCaE85XKeZmsVnCP3fGggNu-8tYl6ScnF1NPOgTZTemiiYdW-TVrOBj_aT7xVGDhpyVrebcc57Extv_OGzaI1kdq6IVNDhglERLu4eU3A0y0jwcSOdJwXlIJUZT0IrpEptaI_YhuTR9Ycza6jJ81qXL9ME8gvpiqMUqIfxl9qjN42pgLmyI_twQMJQ1-sYbeEPX6L" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main
+        class="flex-grow flex flex-col items-center pt-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+        <!-- Hero Section -->
+        <section class="w-full max-w-4xl text-center mb-16">
+            <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">FactGuard AI</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-10">AI-powered fact checking for South Asia.
+                Verify WhatsApp forwards, news articles, and social media claims in real-time.</p>
+            <div class="glass-panel rounded-xl p-1 relative overflow-hidden">
+                <div
+                    class="absolute inset-0 pulse-scanner bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none">
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-col gap-4">
+                        <textarea
+                            class="glow-input w-full bg-surface-container-lowest border border-outline-variant focus:ring-0 rounded-lg text-body-md text-on-surface p-4 resize-none font-body-md transition-all"
+                            id="claim-input"
+                            placeholder="Paste the claim, article text, or WhatsApp forward here for verification..."
+                            rows="6"></textarea>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <button
+                                class="px-3 py-1 bg-surface-container-high hover:bg-primary-container text-on-surface-variant hover:text-primary rounded-full text-xs font-label-caps transition-colors"
+                                onclick="document.getElementById('claim-input').value='Nationwide lockdown starting tomorrow due to new health alert.'">Emergency
+                                Lockdown</button>
+                            <button
+                                class="px-3 py-1 bg-surface-container-high hover:bg-primary-container text-on-surface-variant hover:text-primary rounded-full text-xs font-label-caps transition-colors"
+                                onclick="document.getElementById('claim-input').value='Free power distribution announced for all farmers by central govt.'">Farmer
+                                Subsidy</button>
+                            <button
+                                class="px-3 py-1 bg-surface-container-high hover:bg-primary-container text-on-surface-variant hover:text-primary rounded-full text-xs font-label-caps transition-colors"
+                                onclick="document.getElementById('claim-input').value='WhatsApp to charge users 500 rupees per month for usage.'">WhatsApp
+                                Fees</button>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex gap-4">
+                                <button
+                                    class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-lg">attach_file</span>
+                                    <span class="font-label-caps text-[10px]">ATTACH FILE</span>
+                                </button>
+                                <button onclick="scrapeURL()"
+                                    class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-lg">link</span>
+                                    <span class="font-label-caps text-[10px]">SCRAPE URL</span>
+                                </button>
+                            </div>
+                            <button
+                                class="gradient-button px-10 py-3 rounded font-label-caps text-black font-bold tracking-widest text-sm active:scale-95 transition-all shadow-xl"
+                                id="fact-check-btn">
+                                FACT CHECK
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Loading State -->
+        <section
+            class="hidden fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center"
+            id="loading-overlay">
+            <div class="relative w-24 h-24 mb-6">
+                <div class="absolute inset-0 rounded-full border-2 border-primary/20"></div>
+                <div class="absolute inset-0 rounded-full border-t-2 border-l-2 border-primary animate-spin"></div>
+                <div class="absolute inset-4 flex items-center justify-center">
+                    <img alt="Scanning" class="w-8 h-8 opacity-50"
+                        src="https://lh3.googleusercontent.com/aida/AP1WRLvcpFIG3dV3cqDjVeS2KFoV7DJmiU3Y4pVouYv-NVrVsq2uGnhJIXUFMTrSl82_CRozo7arOoV1qp9Mx0JkzNIG1LvnKpurOiHVD2nGyxl1vkV19b1scks1bff05SGzL2C9DKwaHnBdjD-x_zMGg6YjEIYWgSJ937nPsjX8dOxlvXbH6KIOtebl9kIC0-ToSnJ_WV5RrH8TyHHM0iFJktYBjfzEdUS0cvQojoICK9D6Dhb8O1Gw9h887w" />
+                </div>
+            </div>
+            <div class="loading-text-sequence font-data-lg text-data-lg text-primary h-8">
+                <span class="active">🔍 Extracting claims...</span>
+                <span>🌐 Searching web...</span>
+                <span>⚖️ Writing verdict...</span>
+            </div>
+            <p class="font-label-caps text-on-surface-variant mt-4 opacity-50">CROSS-REFERENCING 1.4B DATA POINTS</p>
+        </section>
+        <!-- Results Section -->
+        <section
+            class="hidden w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-20 opacity-0 transform translate-y-10 transition-all duration-700"
+            id="results-area">
+            <!-- Left Column -->
+            <div class="lg:col-span-4 flex flex-col gap-gutter">
+                <div class="glass-panel p-8 rounded-xl flex flex-col items-center text-center">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase">Credibility
+                        Score</span>
+                    <div class="relative w-52 h-52 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle class="text-surface-container-high" cx="104" cy="104" fill="transparent" r="92"
+                                stroke="currentColor" stroke-width="12"></circle>
+                            <circle class="text-[#ff4d4d] transition-all duration-[2000ms] ease-out" cx="104" cy="104"
+                                fill="transparent" id="score-circle" r="92" stroke="currentColor" stroke-dasharray="578"
+                                stroke-dashoffset="578" stroke-linecap="round" stroke-width="16"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="font-headline-xl text-headline-xl text-on-surface" id="score-text">0</span>
+                            <span class="font-label-caps text-[10px] text-on-surface-variant">CREDIBILITY</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-error text-black px-6 py-2 rounded-full font-label-caps text-sm tracking-widest font-bold shadow-[0_0_15px_rgba(255,77,77,0.4)]"
+                        id="verdict-badge">
+                        FAKE / MISLEADING
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="font-label-caps text-label-caps text-primary mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">description</span> AI VERDICT SUMMARY
+                    </h3>
+                    <p class="font-body-sm text-on-surface leading-relaxed" id="summary-text"></p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl border-l-4 border-error">
+                    <h3 class="font-label-caps text-label-caps text-error mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">warning</span> RED FLAGS DETECTED
+                    </h3>
+                    <ul class="space-y-3" id="flags-container"></ul>
+                </div>
+            </div>
+            <!-- Right Column -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter">
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">fact_check</span> CLAIMS CHECKED
+                    </h3>
+                    <div class="space-y-4" id="claims-container"></div>
+                </div>
+                <div class="glass-panel p-6 rounded-xl flex-grow">
+                    <h3 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">verified</span> VERIFIED SOURCES
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="sources-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="how-it-works" class="w-full max-w-4xl mx-auto mb-20 px-4">
+        <h2 class="font-headline-lg text-headline-lg text-center text-on-surface mb-12">How It Works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-6 rounded-xl text-center">
+                <div class="text-4xl mb-4">🔍</div>
+                <h3 class="font-label-caps text-primary mb-2">CLAIM EXTRACTOR</h3>
+                <p class="text-body-sm text-on-surface-variant">Agent 1 reads your text and extracts the key factual
+                    claims that can be verified.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-xl text-center">
+                <div class="text-4xl mb-4">🌐</div>
+                <h3 class="font-label-caps text-primary mb-2">WEB SEARCHER</h3>
+                <p class="text-body-sm text-on-surface-variant">Agent 2 searches the web using Tavily to find evidence
+                    from trusted news sources.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-xl text-center">
+                <div class="text-4xl mb-4">⚖️</div>
+                <h3 class="font-label-caps text-primary mb-2">VERDICT WRITER</h3>
+                <p class="text-body-sm text-on-surface-variant">Agent 3 cross-references all evidence and assigns a
+                    credibility score with explanation.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="w-full py-12 mt-auto bg-surface-container-lowest border-t border-outline-variant">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-8 max-w-container-max mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="font-label-caps text-label-caps text-primary tracking-widest">FACTGUARD AI</span>
+                    <span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+                    <span class="font-body-sm text-on-surface-variant italic">Fighting misinformation in South
+                        Asia</span>
+                </div>
+                <span class="font-data-sm text-[10px] text-on-surface-variant opacity-60">© 2024 FactGuard AI Protocol.
+                    Secure AI Intel.</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Terms of Service</a>
+                <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Privacy Policy</a>
+                <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Security Protocol</a>
+                <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors"
+                    href="#">Contact Support</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('fact-check-btn').addEventListener('click', function () {
+            const loading = document.getElementById('loading-overlay');
+            const results = document.getElementById('results-area');
+            const input = document.getElementById('claim-input');
+            const loadingTexts = document.querySelectorAll('.loading-text-sequence span');
+
+            if (!input.value.trim()) {
+                alert("Please paste some content to verify.");
+                return;
+            }
+
+            loading.classList.remove('hidden');
+
+            // Loading sequence logic
+            let currentStep = 0;
+            const interval = setInterval(() => {
+                loadingTexts[currentStep].classList.remove('active');
+                currentStep = (currentStep + 1) % loadingTexts.length;
+                loadingTexts[currentStep].classList.add('active');
+            }, 2000);
+
+            // TODO: Replace this block with your real API call to fetch fact-check data,
+            // then call renderResults(data) with the response instead of the placeholder object.
+            fetch('/check', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: input.value })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    clearInterval(interval);
+                    loading.classList.add('hidden');
+                    renderResults(data);
+                })
+                .catch(err => {
+                    clearInterval(interval);
+                    loading.classList.add('hidden');
+                    alert('Failed to fact-check: ' + err);
+                });
+        });
+
+        function renderResults(data) {
+            const results = document.getElementById('results-area');
+            results.classList.remove('hidden', 'opacity-0', 'translate-y-10');
+            results.scrollIntoView({ behavior: 'smooth' });
+
+            // Animate gauge & Counter
+            const circle = document.getElementById('score-circle');
+            const scoreDisplay = document.getElementById('score-text');
+            const finalScore = Number(data.score) || 0;
+
+            // Animate SVG
+            const circumference = 2 * Math.PI * 92;
+            const offset = circumference - (finalScore / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            // Animate number
+            let currentScore = 0;
+            const scoreInterval = setInterval(() => {
+                if (currentScore >= finalScore) {
+                    clearInterval(scoreInterval);
+                } else {
+                    currentScore++;
+                    scoreDisplay.innerText = currentScore;
+                }
+            }, 30);
+
+            // Update verdict badge
+            const verdictBadge = document.getElementById('verdict-badge');
+            if (verdictBadge && data.verdict) {
+                verdictBadge.innerText = data.verdict;
+            }
+            // Change circle color based on verdict
+            const scoreCircle = document.getElementById('score-circle');
+            const circleColors = {
+                REAL: '#22c55e',
+                FAKE: '#ff4d4d',
+                MISLEADING: '#f59e0b',
+                UNVERIFIED: '#6b7280'
+            };
+            scoreCircle.style.stroke = circleColors[data.verdict] || '#ff4d4d';
+
+            // Update summary
+            document.getElementById('summary-text').innerText = data.summary || '';
+
+            // Update claims
+            const claimsContainer = document.getElementById('claims-container');
+            if (claimsContainer && data.claims) {
+                claimsContainer.innerHTML = data.claims.map((claim, i) => `
+                    <div class="flex items-start gap-4 p-4 bg-surface-container-lowest rounded border border-outline-variant">
+                        <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs shrink-0">${i + 1}</div>
+                        <p class="text-body-sm text-on-surface">${claim}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Update red flags
+            const flagsList = document.getElementById('flags-container');
+            if (flagsList && data.red_flags) {
+                const flags = data.red_flags.split('\n').filter(f => f.trim());
+                flagsList.innerHTML = flags.map(f => `
+                    <li class="flex gap-3 items-start">
+                        <span class="material-symbols-outlined text-error text-lg">dangerous</span>
+                        <span class="text-body-sm text-on-surface-variant">${f.replace(/^[-*]\s*/, '')}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Update sources
+            const sourcesGrid = document.getElementById('sources-container');
+            if (sourcesGrid && data.sources) {
+                sourcesGrid.innerHTML = data.sources.map(s => `
+                    <div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded border border-outline-variant">
+                        <div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary font-bold font-data-sm text-xs">${s.slice(0, 3).toUpperCase()}</div>
+                        <p class="font-data-sm text-on-surface text-sm">${s}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function scrapeURL() {
+            const url = prompt("Enter a news article URL to fact-check:");
+            if (!url) return;
+
+            const input = document.getElementById('claim-input');
+            input.value = "Fetching article...";
+
+            try {
+                const response = await fetch('/scrape', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+                const data = await response.json();
+                if (data.error) {
+                    alert('Could not fetch URL: ' + data.error);
+                    input.value = '';
+                } else {
+                    input.value = data.text;
+                }
+            } catch (err) {
+                alert('Failed to fetch URL');
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+
+</html>
